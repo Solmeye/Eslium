@@ -2,7 +2,8 @@
   "required": true,
   "package": "${group}.mixin",
   "compatibilityLevel": "JAVA_${java_target}",
-  "mixins": [],
+  "mixins": [
+  ],
   "client": [
     "entrypoint.MinecraftMixin",
 
@@ -18,7 +19,9 @@
     "vanillainteraction.MinecraftMixin",
     "vanillainteraction.ClientLevelMixin"
   ],
-  "server": [],
+  "server": [
+    "server.MinecraftServerMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   },
