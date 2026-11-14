@@ -2,7 +2,6 @@ package net.solmey.eslium.server;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -15,9 +14,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class UseItemOnPacket {
+public class ServerGamePacketListenerImplServer {
 
-    public static void onSentPacket(Packet<?> packet) {
+    public static void handleUseItemOn(ServerboundUseItemOnPacket packet) {
         if (packet instanceof ServerboundUseItemOnPacket sPacket) {
             Player player = Minecraft.getInstance().player;
             Level level = player.level();

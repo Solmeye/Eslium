@@ -15,6 +15,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.Connection;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.util.Util;
 import net.solmey.eslium.Eslium;
 import net.solmey.eslium.config.ConfigManager;
@@ -22,7 +23,7 @@ import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
 import net.solmey.eslium.server.InventoryServer;
 import net.solmey.eslium.server.LevelServer;
-import net.solmey.eslium.server.UseItemOnPacket;
+import net.solmey.eslium.server.ServerGamePacketListenerImplServer;
 import net.solmey.eslium.util.InteractionManager;
 
 @Mixin(Minecraft.class)
@@ -55,7 +56,10 @@ public class MinecraftMixin {
         // Server handling packet tick or whatever I should call that
         synchronized (Data.sentPackets) {
             for (Packet<?> packet : Data.sentPackets) {
-                UseItemOnPacket.onSentPacket(packet);
+                if(packet instanceof ServerboundUseItemOnPacket serverboundUseItemOnPacket)
+                    ServerGamePacketListenerImplServer.handleUseItemOn(serverboundUseItemOnPacket);
+                else
+                    ;
             }
             Data.sentPackets.clear();
         }
@@ -64,8 +68,6 @@ public class MinecraftMixin {
         // Server tick
         InventoryServer.endServerTick(player);
         LevelServer.tick(clientLevel);
-
-
 
         InteractionManager.unblockthread();
         Data.mixinMode = false;
