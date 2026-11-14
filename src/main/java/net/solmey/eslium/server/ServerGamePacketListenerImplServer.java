@@ -14,111 +14,109 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 
-public class ServerGamePacketListenerImplServer {
+public class ServerGamePacketListenerImplServer{
 
     public static void handleUseItemOn(ServerboundUseItemOnPacket packet) {
-        if (packet instanceof ServerboundUseItemOnPacket sPacket) {
-            Player player = Minecraft.getInstance().player;
-            Level level = player.level();
-            InteractionHand hand = sPacket.hand();
-            ItemStack itemStack = player.getItemInHand(hand);
+        Player player = Minecraft.getInstance().player;
+        Level level = player.level();
+        InteractionHand hand = packet.hand();
+        ItemStack itemStack = player.getItemInHand(hand);
 
-            if (
-                !itemStack.getItem().equals(Items.END_CRYSTAL) &&
-                !itemStack.getItem().equals(Items.MINECART)
-            ) return;
+        if (
+            !itemStack.getItem().equals(Items.END_CRYSTAL) &&
+            !itemStack.getItem().equals(Items.MINECART)
+        ) return;
 
-            if (itemStack.isItemEnabled(level.enabledFeatures())) {
-                BlockHitResult blockHit = sPacket.hitResult();
-                //Vec3 location = blockHit.getLocation();
-                BlockPos pos = blockHit.getBlockPos();
+        if (itemStack.isItemEnabled(level.enabledFeatures())) {
+            BlockHitResult blockHit = packet.hitResult();
+            //Vec3 location = blockHit.getLocation();
+            BlockPos pos = blockHit.getBlockPos();
 
-                int maxY = level.getMaxY();
-                int minY = level.getMinY();
-                if (pos.getY() > maxY) {
-                    //player.sendBuildLimitMessage(true, maxY);
-                } else if (pos.getY() < minY) {
-                    //player.sendBuildLimitMessage(false, minY);
-                } else {
-                    // Call of the method useItemOn of ServerPlayerGameMode
-                    BlockState state = level.getBlockState(pos);
-                    if (!state.getBlock().isEnabled(level.enabledFeatures())) {
-                        //return InteractionResult.FAIL;
+            int maxY = level.getMaxY();
+            int minY = level.getMinY();
+            if (pos.getY() > maxY) {
+                //player.sendBuildLimitMessage(true, maxY);
+            } else if (pos.getY() < minY) {
+                //player.sendBuildLimitMessage(false, minY);
+            } else {
+                // Call of the method useItemOn of ServerPlayerGameMode
+                BlockState state = level.getBlockState(pos);
+                if (!state.getBlock().isEnabled(level.enabledFeatures())) {
+                    //return InteractionResult.FAIL;
+                    return;
+                }
+                if (player.gameMode() == GameType.SPECTATOR) {
+                    return;
+                }
+
+                boolean haveSomethingInOurHands =
+                    !player.getMainHandItem().isEmpty() ||
+                    !player.getOffhandItem().isEmpty();
+                boolean suppressUsingBlock =
+                    player.isSecondaryUseActive() &&
+                    haveSomethingInOurHands;
+
+                ItemStack usedItemStack = itemStack.copy();
+
+                if (!suppressUsingBlock) {
+                    // Always assume that this part never cancels the prediction
+
+                    /*
+                    InteractionResult itemUse = state.useItemOn(
+                        player.getItemInHand(hand).copy(),
+                        (Level) level,
+                        (Player) player,
+                        hand,
+                        hitResult
+                    );
+                    if (itemUse.consumesAction()) {
                         return;
-                    }
-                    if (player.gameMode() == GameType.SPECTATOR) {
-                        return;
-                    }
-
-                    boolean haveSomethingInOurHands =
-                        !player.getMainHandItem().isEmpty() ||
-                        !player.getOffhandItem().isEmpty();
-                    boolean suppressUsingBlock =
-                        player.isSecondaryUseActive() &&
-                        haveSomethingInOurHands;
-
-                    ItemStack usedItemStack = itemStack.copy();
-
-                    if (!suppressUsingBlock) {
-                        // Always assume that this part never cancels the prediction
-
-                        /*
-                        InteractionResult itemUse = state.useItemOn(
-                            player.getItemInHand(hand).copy(),
-                            (Level) level,
-                            (Player) player,
-                            hand,
-                            hitResult
-                        );
-                        if (itemUse.consumesAction()) {
-                            return;
-                        }
-
-                        if (
-                            itemUse instanceof
-                                InteractionResult.TryEmptyHandInteraction &&
-                            hand == InteractionHand.MAIN_HAND
-                        ) {
-                            InteractionResult use = state.useWithoutItem(
-                                (Level) level,
-                                (Player) player,
-                                hitResult
-                            );
-                            if (use.consumesAction()) {
-                                return;
-                            }
-                        }*/
                     }
 
                     if (
-                        !itemStack.isEmpty() &&
-                        !player.getCooldowns().isOnCooldown(itemStack)
+                        itemUse instanceof
+                            InteractionResult.TryEmptyHandInteraction &&
+                        hand == InteractionHand.MAIN_HAND
                     ) {
-                        UseOnContext context = new UseOnContext(
-                            player,
-                            hand,
-                            blockHit
+                        InteractionResult use = state.useWithoutItem(
+                            (Level) level,
+                            (Player) player,
+                            hitResult
                         );
-                        InteractionResult success;
-                        if (player.hasInfiniteMaterials()) {
-                            int count = itemStack.getCount();
-                            success = itemStack.useOn(context);
-                            itemStack.setCount(count);
-                        } else {
-                            success = itemStack.useOn(context);
+                        if (use.consumesAction()) {
+                            return;
                         }
+                    }*/
+                }
 
-                        /*if (success.consumesAction()) {
-           					CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(player, pos, usedItemStack);
-        				}*/
+                if (
+                    !itemStack.isEmpty() &&
+                    !player.getCooldowns().isOnCooldown(itemStack)
+                ) {
+                    UseOnContext context = new UseOnContext(
+                        player,
+                        hand,
+                        blockHit
+                    );
+                    InteractionResult success;
+                    if (player.hasInfiniteMaterials()) {
+                        int count = itemStack.getCount();
+                        success = itemStack.useOn(context);
+                        itemStack.setCount(count);
+                    } else {
+                        success = itemStack.useOn(context);
                     }
 
-                    // End of the call of useItemOn of ServerPlayerGameMode
-
-                    // No interest at predicting this :
-                    //this.send(new ClientboundBlockUpdatePacket(level, pos));
-                    //this.send(new ClientboundBlockUpdatePacket(level, pos.relative(direction)));
+                    /*if (success.consumesAction()) {
+       					CriteriaTriggers.ITEM_USED_ON_BLOCK.trigger(player, pos, usedItemStack);
+    				}*/
                 }
+
+                // End of the call of useItemOn of ServerPlayerGameMode
+
+                // No interest at predicting this :
+                //this.send(new ClientboundBlockUpdatePacket(level, pos));
+                //this.send(new ClientboundBlockUpdatePacket(level, pos.relative(direction)));
             }
         }
     }
