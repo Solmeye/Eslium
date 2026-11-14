@@ -27,7 +27,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.item.ItemStack;
 import net.solmey.eslium.data.Data;
 
-public class SimulatedLevel {
+public class LevelServer {
 
     private static int fakeEntityId = Integer.MAX_VALUE;
 

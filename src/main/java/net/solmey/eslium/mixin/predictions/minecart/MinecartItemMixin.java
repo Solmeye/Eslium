@@ -23,7 +23,7 @@ import net.minecraft.world.phys.Vec3;
 import net.solmey.eslium.Eslium;
 import net.solmey.eslium.config.ConfigManager;
 import net.solmey.eslium.data.Data;
-import net.solmey.eslium.server.SimulatedLevel;
+import net.solmey.eslium.server.LevelServer;
 
 @Mixin(MinecartItem.class)
 public class MinecartItemMixin {
@@ -82,7 +82,7 @@ public class MinecartItemMixin {
 		}
 
 		//if (level instanceof ServerLevel serverLevel) {
-		    SimulatedLevel.addEntity( (ClientLevel) level, cart);
+		    LevelServer.addEntity( (ClientLevel) level, cart);
 			//serverLevel.gameEvent(GameEvent.ENTITY_PLACE, pos, GameEvent.Context.of(context.getPlayer(), serverLevel.getBlockState(pos.below())));
 		//}
 

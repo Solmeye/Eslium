@@ -20,8 +20,8 @@ import net.solmey.eslium.Eslium;
 import net.solmey.eslium.config.ConfigManager;
 import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
-import net.solmey.eslium.server.SimulatedInventory;
-import net.solmey.eslium.server.SimulatedLevel;
+import net.solmey.eslium.server.InventoryServer;
+import net.solmey.eslium.server.LevelServer;
 import net.solmey.eslium.server.UseItemOnPacket;
 import net.solmey.eslium.util.InteractionManager;
 
@@ -33,7 +33,7 @@ public class MinecraftMixin {
         if (!Eslium.shouldWork()) return;
 
         LocalPlayer player = Minecraft.getInstance().player;
-        SimulatedInventory.saveServerInventory(player);
+        InventoryServer.saveServerInventory(player);
     }
 
     @Inject(method = "tick", at = @At("TAIL")) // End of the client tick, start of the server tick
@@ -48,7 +48,7 @@ public class MinecraftMixin {
 
 
 
-        SimulatedInventory.startServerTick(player);
+        InventoryServer.startServerTick(player);
 
 
 
@@ -62,8 +62,8 @@ public class MinecraftMixin {
 
 
         // Server tick
-        SimulatedInventory.endServerTick(player);
-        SimulatedLevel.tick(clientLevel);
+        InventoryServer.endServerTick(player);
+        LevelServer.tick(clientLevel);
 
 
 
