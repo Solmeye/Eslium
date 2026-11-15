@@ -24,6 +24,7 @@ import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
 import net.solmey.eslium.server.InventoryServer;
 import net.solmey.eslium.server.LevelServer;
+import net.solmey.eslium.server.PlayerServer;
 import net.solmey.eslium.server.ServerGamePacketListenerImplServer;
 import net.solmey.eslium.util.InteractionManager;
 
@@ -35,6 +36,9 @@ public class MinecraftMixin {
         if (!Eslium.shouldWork()) return;
 
         LocalPlayer player = Minecraft.getInstance().player;
+
+        PlayerServer.player = player;
+        PlayerServer.saveServerAttackStrengthTicker();
         InventoryServer.saveServerInventory(player);
     }
 
@@ -43,15 +47,21 @@ public class MinecraftMixin {
         if (!Eslium.shouldWork()) return;
         LocalPlayer player = Minecraft.getInstance().player;
         ClientLevel clientLevel = (ClientLevel) player.level();
+        PlayerServer.player = player;
 
+        // Prepare the game to apply the predictions
         Data.mixinMode = true;
         InteractionManager.blockthread();
         InteractionManager.addAllPredictions();
 
 
 
+        // Save the real states
+        PlayerServer.saveAttackStrengthTicker();
         InventoryServer.startServerTick(player);
 
+        // Restore the state that the simulated server can see
+        PlayerServer.restoreServerAttackStrengthTicker();
 
 
         // Server handling packet tick or whatever I should call that
@@ -68,11 +78,14 @@ public class MinecraftMixin {
             Data.sentPackets.clear();
         }
 
+        // Restore the real states
+        InventoryServer.endServerTick(player);
+        PlayerServer.restoreAttackStrengthTicker();
 
         // Server tick
-        InventoryServer.endServerTick(player);
         LevelServer.tick(clientLevel);
 
+        // End of the simulation
         InteractionManager.unblockthread();
         Data.mixinMode = false;
 

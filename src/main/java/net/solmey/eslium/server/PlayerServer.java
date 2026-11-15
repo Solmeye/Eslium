@@ -13,8 +13,23 @@ public class PlayerServer {
 
     public static Player player;
 
-    public static void tick() {
-        player.attackStrengthTicker++;
+    public static int serverAttackStrengthTicker;
+    public static int realAttackStrengthTicker;
+
+    public static void saveAttackStrengthTicker() {
+        realAttackStrengthTicker = player.attackStrengthTicker;
+    }
+
+    public static void restoreAttackStrengthTicker() {
+        player.attackStrengthTicker = realAttackStrengthTicker;
+    }
+
+    public static void saveServerAttackStrengthTicker() {
+        serverAttackStrengthTicker = player.attackStrengthTicker;
+    }
+
+    public static void restoreServerAttackStrengthTicker() {
+        player.attackStrengthTicker = serverAttackStrengthTicker;
     }
 
     public static void attack(Entity entity) {
