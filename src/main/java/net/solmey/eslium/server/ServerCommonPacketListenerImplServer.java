@@ -1,9 +1,7 @@
 package net.solmey.eslium.server;
 
 import net.minecraft.network.DisconnectionDetails;
-import net.minecraft.network.PacketSendListener;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.protocol.common.ClientboundDisconnectPacket;
 
 public class ServerCommonPacketListenerImplServer {
 
