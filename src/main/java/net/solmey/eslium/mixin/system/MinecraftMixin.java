@@ -15,6 +15,7 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.Connection;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ServerboundAttackPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.util.Util;
 import net.solmey.eslium.Eslium;
@@ -54,10 +55,13 @@ public class MinecraftMixin {
 
 
         // Server handling packet tick or whatever I should call that
+        ServerGamePacketListenerImplServer.player = player;
         synchronized (Data.sentPackets) {
             for (Packet<?> packet : Data.sentPackets) {
                 if(packet instanceof ServerboundUseItemOnPacket serverboundUseItemOnPacket)
                     ServerGamePacketListenerImplServer.handleUseItemOn(serverboundUseItemOnPacket);
+                if(packet instanceof ServerboundAttackPacket serverboundAttackPacket)
+                    ServerGamePacketListenerImplServer.handleAttack(serverboundAttackPacket);
                 else
                     ;
             }
