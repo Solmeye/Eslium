@@ -38,5 +38,6 @@ public class MinecraftServerMixin {
         CallbackInfo callback
     ) {
         Attributes.ATTACK_DAMAGE.value().setSyncable(true);
+        Attributes.ATTACK_SPEED.value().setSyncable(true);
     }
 }
