@@ -7,7 +7,9 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.MenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.Level;
@@ -19,6 +21,16 @@ import net.minecraft.world.phys.BlockHitResult;
 public class ServerPlayerGameModeServer {
 
     public static InteractionResult useItemOn(Player player, Level level, ItemStack itemStack, InteractionHand hand, BlockHitResult hitResult) {
+        Item item = itemStack.getItem();
+        if(item != Items.END_CRYSTAL &&
+            item != Items.MINECART &&
+            item != Items.CHEST_MINECART &&
+            item != Items.COMMAND_BLOCK_MINECART &&
+            item != Items.HOPPER_MINECART &&
+            item != Items.TNT_MINECART &&
+            item != Items.FURNACE_MINECART
+        ) return InteractionResult.FAIL;
+
         InteractionResult result;
         BlockPos pos = hitResult.getBlockPos();
         BlockState state = level.getBlockState(pos);
