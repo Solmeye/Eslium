@@ -138,8 +138,8 @@ public class ServerGamePacketListenerImplServer extends ServerCommonPacketListen
         if (!hasClientLoaded() || player.isSpectator()) {
             return;
         }
-        ServerLevel level = player.level();
-        Entity target = level.getEntityOrPart(packet.entityId());
+        Level level = player.level();// ServerLevel level = player.level();
+        Entity target = level.getEntity(packet.entityId());
         //player.resetLastActionTime();
         if (target == null || !level.getWorldBorder().isWithinBounds(target.blockPosition())) {
             return;
