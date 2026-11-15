@@ -20,7 +20,8 @@
     "vanillainteraction.ClientLevelMixin"
   ],
   "server": [
-    "server.MinecraftServerMixin"
+    "server.MinecraftServerMixin",
+    "server.test.PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1
