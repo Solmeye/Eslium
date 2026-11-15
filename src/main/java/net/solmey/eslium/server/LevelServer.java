@@ -31,9 +31,7 @@ public class LevelServer {
 
     private static int fakeEntityId = Integer.MAX_VALUE;
 
-    //private static Map<BlockPos, BlockState> simulatedBlockStates = new HashMap<>();
     private static List<Entity> newEntities = new ArrayList<>();
-
 
     public static int newEntityId() {
         return fakeEntityId--;

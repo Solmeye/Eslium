@@ -36,8 +36,8 @@ public class MinecraftMixin {
         if (!Eslium.shouldWork()) return;
 
         LocalPlayer player = Minecraft.getInstance().player;
-
         PlayerServer.player = player;
+
         PlayerServer.saveServerAttackStrengthTicker();
         InventoryServer.saveServerInventory(player);
     }
@@ -45,6 +45,7 @@ public class MinecraftMixin {
     @Inject(method = "tick", at = @At("TAIL")) // End of the client tick, start of the server tick
     private void eslium$tickTAIL(CallbackInfo callback) {
         if (!Eslium.shouldWork()) return;
+
         LocalPlayer player = Minecraft.getInstance().player;
         ClientLevel clientLevel = (ClientLevel) player.level();
         PlayerServer.player = player;
@@ -64,7 +65,6 @@ public class MinecraftMixin {
         PlayerServer.restoreServerAttackStrengthTicker();
         InventoryServer.restoreServerInventory(player);
 
-
         // Server handling packet tick or whatever I should call that
         ServerGamePacketListenerImplServer.player = player;
         synchronized (Data.sentPackets) {
@@ -80,8 +80,8 @@ public class MinecraftMixin {
         }
 
         // Restore the real states
-        InventoryServer.restoreRealInventory(player);
         PlayerServer.restoreAttackStrengthTicker();
+        InventoryServer.restoreRealInventory(player);
 
         // Server tick
         LevelServer.tick(clientLevel);
