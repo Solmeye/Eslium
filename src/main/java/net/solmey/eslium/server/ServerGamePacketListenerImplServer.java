@@ -79,7 +79,7 @@ public class ServerGamePacketListenerImplServer extends ServerCommonPacketListen
             //player.sendSpawnProtectionMessage(pos);
         } else if (awaitingPositionFromClient == null && level.mayInteract(player, pos)) {
             InteractionResult.Success success;
-            InteractionResult interactionResult = player.gameMode.useItemOn(player, level, itemStack, hand, blockHit);
+            InteractionResult interactionResult = ServerPlayerGameModeServer.useItemOn(player, level, itemStack, hand, blockHit); // InteractionResult interactionResult = player.gameMode.useItemOn(player, level, itemStack, hand, blockHit);
             /*if (interactionResult.consumesAction()) {
                 CriteriaTriggers.ANY_BLOCK_USE.trigger(player, blockHit.getBlockPos(), itemStack);
             }
