@@ -13,6 +13,10 @@ public class PlayerServer {
 
     public static Player player;
 
+    public static void tick() {
+        player.attackStrengthTicker++;
+    }
+
     public static void attack(Entity entity) {
 
         if (player.cannotAttack(entity)) {
