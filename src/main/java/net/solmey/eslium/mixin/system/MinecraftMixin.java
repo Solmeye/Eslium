@@ -58,10 +58,11 @@ public class MinecraftMixin {
 
         // Save the real states
         PlayerServer.saveAttackStrengthTicker();
-        InventoryServer.startServerTick(player);
+        InventoryServer.saveRealInventory(player);
 
         // Restore the state that the simulated server can see
         PlayerServer.restoreServerAttackStrengthTicker();
+        InventoryServer.restoreServerInventory(player);
 
 
         // Server handling packet tick or whatever I should call that
@@ -79,7 +80,7 @@ public class MinecraftMixin {
         }
 
         // Restore the real states
-        InventoryServer.endServerTick(player);
+        InventoryServer.restoreRealInventory(player);
         PlayerServer.restoreAttackStrengthTicker();
 
         // Server tick

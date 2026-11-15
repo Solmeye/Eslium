@@ -11,16 +11,17 @@ public class InventoryServer {
     public static List<ItemStack> serverInventory = new ArrayList<>();
     private static List<ItemStack> realInventory = new ArrayList<>();
 
-
-    public static void startServerTick(Player player) {
-        saveRealInventory(player);
-        restoreServerInventory(player);
+    public static void saveRealInventory(Player player) {
+        realInventory.clear();
+        for (ItemStack itemStack : player.getInventory().getNonEquipmentItems()) {
+            realInventory.add(itemStack);
+        }
     }
 
-    public static void endServerTick(Player player) {
-        restoreRealInventory(player);
-
-        // tick ?
+    public static void restoreRealInventory(Player player) {
+        for (int i = 0; i < realInventory.size(); i++) {
+            player.getInventory().getNonEquipmentItems().set(i, realInventory.get(i));
+        }
     }
 
     public static void saveServerInventory(Player player) {
@@ -30,22 +31,9 @@ public class InventoryServer {
         }
     }
 
-    private static void restoreServerInventory(Player player) {
+    public static void restoreServerInventory(Player player) {
         for (int i = 0; i < serverInventory.size(); i++) {
             player.getInventory().getNonEquipmentItems().set(i, serverInventory.get(i));
-        }
-    }
-
-    private static void saveRealInventory(Player player) {
-        realInventory.clear();
-        for (ItemStack itemStack : player.getInventory().getNonEquipmentItems()) {
-            realInventory.add(itemStack);
-        }
-    }
-
-    private static void restoreRealInventory(Player player) {
-        for (int i = 0; i < realInventory.size(); i++) {
-            player.getInventory().getNonEquipmentItems().set(i, realInventory.get(i));
         }
     }
 }
