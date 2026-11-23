@@ -84,7 +84,7 @@ public class PlayerServer {
             boolean bl = fullStrengthAttack = attackStrengthScale > 0.9f;
             System.out.println("#10 player.isSprinting()" + player.isSprinting());
             if (player.isSprinting() && fullStrengthAttack) {
-                player.playServerSideSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK);
+                //player.playServerSideSound(SoundEvents.PLAYER_ATTACK_KNOCKBACK);
                 knockbackAttack = true;
             } else {
                 knockbackAttack = false;
@@ -105,21 +105,21 @@ public class PlayerServer {
                 oldLivingEntityHealth = livingTarget.getHealth();
             }
             Vec3 oldMovement = entity.getDeltaMovement();
-            boolean wasHurt = entity.hurtOrSimulate(damageSource, totalDamage);
+            boolean wasHurt = true; //entity.hurtOrSimulate(damageSource, totalDamage);
             if (wasHurt) {
-                player.causeExtraKnockback(entity, player.getKnockback(entity, damageSource) + (knockbackAttack ? 0.5f : 0.0f), oldMovement, damageSource, totalDamage, true);
+                //player.causeExtraKnockback(entity, player.getKnockback(entity, damageSource) + (knockbackAttack ? 0.5f : 0.0f), oldMovement, damageSource, totalDamage, true);
                 if (sweepAttack) {
                     player.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
                 }
-                player.attackVisualEffects(entity, criticalAttack, sweepAttack, fullStrengthAttack, false, magicBoost);
-                player.setLastHurtMob(entity);
-                player.itemAttackInteraction(entity, attackingItemStack, damageSource, true);
-                player.damageStatsAndHearts(entity, oldLivingEntityHealth);
-                player.causeFoodExhaustion(0.1f);
+                //player.attackVisualEffects(entity, criticalAttack, sweepAttack, fullStrengthAttack, false, magicBoost);
+                //player.setLastHurtMob(entity);
+                //player.itemAttackInteraction(entity, attackingItemStack, damageSource, true);
+                //player.damageStatsAndHearts(entity, oldLivingEntityHealth);
+                //player.causeFoodExhaustion(0.1f);
             } else {
-                player.playServerSideSound(SoundEvents.PLAYER_ATTACK_NODAMAGE);
+                //player.playServerSideSound(SoundEvents.PLAYER_ATTACK_NODAMAGE);
             }
         }
-        player.postPiercingAttack();
+        //player.postPiercingAttack();
     }
 }
