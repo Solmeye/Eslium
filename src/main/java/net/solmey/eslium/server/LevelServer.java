@@ -13,6 +13,7 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundBundlePacket;
+import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
 import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket;
 import net.minecraft.network.protocol.game.ClientboundSetEntityLinkPacket;
 import net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket;
@@ -33,6 +34,8 @@ public class LevelServer {
 
     private static List<Entity> newEntities = new ArrayList<>();
 
+    private static List<Entity> deletedEntities = new ArrayList<>();
+
     public static int newEntityId() {
         return fakeEntityId--;
     }
@@ -44,6 +47,10 @@ public class LevelServer {
         clientLevel.addEntity(entity);
     }
 
+    public static void removeEntity(Entity entity) {
+        deletedEntities.add(entity);
+    }
+
     public static void tick(ClientLevel clientLevel) { // Tick server level
         for (Entity entity : newEntities) {
             clientLevel.removeEntity(entity.getId(), Entity.RemovalReason.DISCARDED);
@@ -53,9 +60,21 @@ public class LevelServer {
       		Data.predictedPackets.add(new ClientboundBundlePacket(packets));
         }
         newEntities.clear();
+
+        for (Entity entity : deletedEntities) {
+            removePairing(entity);
+        }
+        deletedEntities.clear();
     }
 
-   	private static void sendPairingData(Entity entity, Consumer<Packet<ClientGamePacketListener>> broadcast) { //From ServerEntity.java
+    public static void removePairing(Entity entity) {
+        //this.entity.stopSeenByPlayer(player);
+        //player.connection.send(new ClientboundRemoveEntitiesPacket(this.entity.getId()));
+        Data.predictedPackets.add(new ClientboundRemoveEntitiesPacket(entity.getId()));
+    }
+
+    //From ServerEntity.java
+   	private static void sendPairingData(Entity entity, Consumer<Packet<ClientGamePacketListener>> broadcast) {
 		entity.updateDataBeforeSync();
 
 		List<SynchedEntityData.DataValue<?>> trackedDataValues = entity.getEntityData().getNonDefaultValues();

@@ -105,12 +105,13 @@ public class PlayerServer {
                 oldLivingEntityHealth = livingTarget.getHealth();
             }
             Vec3 oldMovement = entity.getDeltaMovement();
-            boolean wasHurt = true; //entity.hurtOrSimulate(damageSource, totalDamage);
-            if (wasHurt) {
+            EntityServer.entity = entity;
+            EntityServer.level = entity.level();
+            if (EntityServer.hurtOrSimulate(damageSource, totalDamage)) {
                 //player.causeExtraKnockback(entity, player.getKnockback(entity, damageSource) + (knockbackAttack ? 0.5f : 0.0f), oldMovement, damageSource, totalDamage, true);
-                if (sweepAttack) {
+                /*if (sweepAttack) {
                     player.doSweepAttack(entity, baseDamage, damageSource, attackStrengthScale);
-                }
+                }*/
                 //player.attackVisualEffects(entity, criticalAttack, sweepAttack, fullStrengthAttack, false, magicBoost);
                 //player.setLastHurtMob(entity);
                 //player.itemAttackInteraction(entity, attackingItemStack, damageSource, true);
