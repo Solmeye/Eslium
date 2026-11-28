@@ -4,6 +4,7 @@ import java.util.concurrent.locks.ReentrantLock;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.world.entity.Entity;
 import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
@@ -53,22 +54,24 @@ public class InteractionManager {
             if(packetPrediction.isHandled()) {
                 Object prediction = packetPrediction.getPrediction();
 
-                // Save real state
-                if(prediction instanceof Entity entity) {
-                    Entity realEntity = clientLevel.getEntity(entity.getId());
-                    packetPrediction.setRealState(realEntity);
-                }
-                else {
+                if(packetPrediction.getPacket() instanceof ClientboundAddEntityPacket) {
+                    // Save real state
+                    if(prediction instanceof Entity entity) {
+                        Entity realEntity = clientLevel.getEntity(entity.getId());
+                        packetPrediction.setRealState(realEntity);
+                    }
+                    else {
 
-                }
+                    }
 
-                // Apply the prediction
-                if(prediction instanceof Entity entity) {
-                    clientLevel.addEntity(entity);
-                    entity.removalReason = null; // entity.unsetRemoved();
-                }
-                else {
+                    // Apply the prediction
+                    if(prediction instanceof Entity entity) {
+                        clientLevel.addEntity(entity);
+                        entity.removalReason = null; // entity.unsetRemoved();
+                    }
+                    else {
 
+                    }
                 }
             }
         }
@@ -90,26 +93,28 @@ public class InteractionManager {
 
             if(packetPrediction.isHandled()) {
 
-                // Remove the prediction
-                Object prediction = packetPrediction.getPrediction();
+                if(packetPrediction.getPacket() instanceof ClientboundAddEntityPacket) {
+                    // Remove the prediction
+                    Object prediction = packetPrediction.getPrediction();
 
-                // Sometimes the realstate is null - removing the prediction first is needed
-                if(prediction instanceof Entity entity) {
-                    entity.remove(Entity.RemovalReason.DISCARDED);
-                }
-                else {
+                    // Sometimes the realstate is null - removing the prediction first is needed
+                    if(prediction instanceof Entity entity) {
+                        entity.remove(Entity.RemovalReason.DISCARDED);
+                    }
+                    else {
 
-                }
+                    }
 
-                // Apply and clear the realState
-                Object realState = packetPrediction.getRealState();
+                    // Apply and clear the realState
+                    Object realState = packetPrediction.getRealState();
 
-                if(realState instanceof Entity realEntity) {
-                    clientLevel.addEntity(realEntity);
-                    realEntity.removalReason = null;
-                }
-                else {
+                    if(realState instanceof Entity realEntity) {
+                        clientLevel.addEntity(realEntity);
+                        realEntity.removalReason = null;
+                    }
+                    else {
 
+                    }
                 }
                 packetPrediction.setRealState(null);
             }
