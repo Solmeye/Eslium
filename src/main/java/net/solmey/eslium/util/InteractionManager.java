@@ -53,24 +53,18 @@ public class InteractionManager {
         for (PacketPrediction packetPrediction : Data.predictions) {
             if(packetPrediction.isHandled()) {
                 Object prediction = packetPrediction.getPrediction();
+                Object realState = packetPrediction.getRealState();
 
                 if(packetPrediction.getPacket() instanceof ClientboundAddEntityPacket) {
-                    // Save real state
+
                     if(prediction instanceof Entity entity) {
+                        // Save real state
                         Entity realEntity = clientLevel.getEntity(entity.getId());
                         packetPrediction.setRealState(realEntity);
-                    }
-                    else {
 
-                    }
-
-                    // Apply the prediction
-                    if(prediction instanceof Entity entity) {
+                        // Apply the prediction
                         clientLevel.addEntity(entity);
                         entity.removalReason = null; // entity.unsetRemoved();
-                    }
-                    else {
-
                     }
                 }
             }
@@ -92,31 +86,21 @@ public class InteractionManager {
             PacketPrediction packetPrediction = Data.predictions.get(i);
 
             if(packetPrediction.isHandled()) {
+                Object prediction = packetPrediction.getPrediction();
+                Object realState = packetPrediction.getRealState();
 
                 if(packetPrediction.getPacket() instanceof ClientboundAddEntityPacket) {
                     // Remove the prediction
-                    Object prediction = packetPrediction.getPrediction();
-
-                    // Sometimes the realstate is null - removing the prediction first is needed
                     if(prediction instanceof Entity entity) {
                         entity.remove(Entity.RemovalReason.DISCARDED);
                     }
-                    else {
-
-                    }
 
                     // Apply and clear the realState
-                    Object realState = packetPrediction.getRealState();
-
                     if(realState instanceof Entity realEntity) {
                         clientLevel.addEntity(realEntity);
                         realEntity.removalReason = null;
                     }
-                    else {
-
-                    }
                 }
-                packetPrediction.setRealState(null);
             }
         }
 
