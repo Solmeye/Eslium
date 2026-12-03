@@ -1,9 +1,12 @@
 package net.solmey.eslium.handler;
 
+import java.util.ArrayList;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
 import net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
@@ -26,15 +29,29 @@ public class PacketHandler {
 
         if(packetPrediction != null) {  // If the packet is simulated
 
+            // Assign the real state before it gets potentially overwritten by the packet
             if(packet instanceof ClientboundAddEntityPacket rPacket) {
                 Minecraft mc = Minecraft.getInstance();
                 ClientLevel clientLevel = mc.level;
+
                 Entity entity = clientLevel.getEntity(rPacket.getId());
-                packetPrediction.setRealState(entity);  // Assign the real state before it gets potentially overwritten by the packet
+
+                packetPrediction.setRealState(entity);
 
             }
-            else if (packet instanceof ClientboundSetEntityDataPacket rPacket) {
+            else if (packet instanceof ClientboundRemoveEntitiesPacket rPacket) {
+                Minecraft mc = Minecraft.getInstance();
+                ClientLevel clientLevel = mc.level;
 
+                ArrayList<Integer> list = new ArrayList<>();
+
+                rPacket.entityIds().forEach(entityId -> {
+                    Entity entity = clientLevel.getEntity(entityId);
+                    if (entity != null && !entity.isRemoved()) {
+                        list.add(entityId);
+                    }
+                });
+                packetPrediction.setRealState(list);
             }
 
             InteractionManager.addAllPredictions();
@@ -61,7 +78,7 @@ public class PacketHandler {
                 Entity entity = clientLevel.getEntity(rPacket.getId());
                 packetPrediction.setPrediction(entity);  // Assign the predicted packet behavior to the PacketPrediction object
             }
-            else if (packet instanceof ClientboundSetEntityDataPacket rPacket) {
+            else if (packet instanceof ClientboundRemoveEntitiesPacket rPacket) {
 
             }
 
