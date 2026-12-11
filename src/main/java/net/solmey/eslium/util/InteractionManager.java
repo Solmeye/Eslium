@@ -1,10 +1,12 @@
 package net.solmey.eslium.util;
 
+import java.util.ArrayList;
 import java.util.concurrent.locks.ReentrantLock;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
+import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
 import net.minecraft.world.entity.Entity;
 import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
@@ -52,11 +54,11 @@ public class InteractionManager {
 
         for (PacketPrediction packetPrediction : Data.predictions) {
             if(packetPrediction.isHandled()) {
+
                 Object prediction = packetPrediction.getPrediction();
                 Object realState = packetPrediction.getRealState();
 
                 if(packetPrediction.getPacket() instanceof ClientboundAddEntityPacket) {
-
                     if(prediction instanceof Entity entity) {
                         // Save real state
                         Entity realEntity = clientLevel.getEntity(entity.getId());
@@ -67,6 +69,24 @@ public class InteractionManager {
                         entity.removalReason = null; // entity.unsetRemoved();
                     }
                 }
+                else if(packetPrediction.getPacket() instanceof ClientboundRemoveEntitiesPacket) {
+                    if (prediction instanceof ArrayList<?> list) {
+
+                        ArrayList<Integer> realStateList = new ArrayList<>();
+
+                        for (Integer entityId : (ArrayList<Integer>) list) {
+                            Entity entity = clientLevel.getEntity(entityId);
+
+                            if (entity != null && !entity.isRemoved()) {
+                                clientLevel.removeEntity(entityId, Entity.RemovalReason.DISCARDED);
+                                realStateList.add(entityId);
+                            }
+                        }
+
+                        packetPrediction.setRealState(realStateList);
+                    }
+                }
+
             }
         }
 
@@ -86,6 +106,7 @@ public class InteractionManager {
             PacketPrediction packetPrediction = Data.predictions.get(i);
 
             if(packetPrediction.isHandled()) {
+
                 Object prediction = packetPrediction.getPrediction();
                 Object realState = packetPrediction.getRealState();
 
@@ -99,8 +120,26 @@ public class InteractionManager {
                     if(realState instanceof Entity realEntity) {
                         clientLevel.addEntity(realEntity);
                         realEntity.removalReason = null;
+
+                        packetPrediction.setRealState(null);
                     }
                 }
+                else if(packetPrediction.getPacket() instanceof ClientboundRemoveEntitiesPacket) {
+                    if (realState instanceof ArrayList<?> list) {
+
+                        for (Integer entityId : (ArrayList<Integer>) list) {
+                            Entity entity = clientLevel.getEntity(entityId);
+
+                            if (entity != null && !entity.isRemoved()) {
+                                clientLevel.addEntity(entity);
+                                entity.removalReason = null;
+                            }
+                        }
+
+                        packetPrediction.setRealState(null);
+                    }
+                }
+
             }
         }
 

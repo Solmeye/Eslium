@@ -27,7 +27,8 @@ public class PacketHandler {
             .findFirst()
             .orElse(null);
 
-        if(packetPrediction != null) {  // If the packet is simulated
+        // If the packet is simulated
+        if(packetPrediction != null) {
 
             // Assign the real state before it gets potentially overwritten by the packet
             if(packet instanceof ClientboundAddEntityPacket rPacket) {
@@ -37,7 +38,6 @@ public class PacketHandler {
                 Entity entity = clientLevel.getEntity(rPacket.getId());
 
                 packetPrediction.setRealState(entity);
-
             }
             else if (packet instanceof ClientboundRemoveEntitiesPacket rPacket) {
                 Minecraft mc = Minecraft.getInstance();
@@ -51,13 +51,11 @@ public class PacketHandler {
                         list.add(entityId);
                     }
                 });
-                packetPrediction.setRealState(list);
+
+                packetPrediction.setPrediction(list);
             }
 
             InteractionManager.addAllPredictions();
-        }
-        else { // if the packet is real
-            // InteractionManager.removeAllPredictions();
         }
     }
 
@@ -70,67 +68,67 @@ public class PacketHandler {
             .findFirst()
             .orElse(null);
 
-        if(packetPrediction != null) { // If the packet is simulated
-
+        // If the packet is simulated
+        if(packetPrediction != null) {
             if(packet instanceof ClientboundAddEntityPacket rPacket) {
                 Minecraft mc = Minecraft.getInstance();
                 ClientLevel clientLevel = mc.level;
                 Entity entity = clientLevel.getEntity(rPacket.getId());
                 packetPrediction.setPrediction(entity);  // Assign the predicted packet behavior to the PacketPrediction object
             }
-            else if (packet instanceof ClientboundRemoveEntitiesPacket rPacket) {
-
-            }
 
             packetPrediction.setHandled(true);
         }
         else {
-
             PacketPrediction matchingPrediction = null;
 
             // Try to find a matching prediction
-            if(packet instanceof ClientboundAddEntityPacket rPacket) {
+            for (PacketPrediction prediction : Data.predictions) {
+                if (
+                    packet                  instanceof ClientboundAddEntityPacket rPacket &&
+                    prediction.getPacket()  instanceof ClientboundAddEntityPacket pPacket &&
 
-                for (PacketPrediction prediction : Data.predictions) {
-                    if (
-                        prediction.getPacket() instanceof ClientboundAddEntityPacket cPacket &&
-
-                        rPacket.getType().equals(cPacket.getType()) &&
-                        rPacket.getX() == cPacket.getX() &&
-                        rPacket.getY() == cPacket.getY() &&
-                        rPacket.getZ() == cPacket.getZ() &&
-                        rPacket.getXRot() == cPacket.getXRot() &&
-                        rPacket.getYRot() == cPacket.getYRot() &&
-                        rPacket.getYHeadRot() == cPacket.getYHeadRot()
+                    rPacket.getType().equals(pPacket.getType()) &&
+                    rPacket.getX() == pPacket.getX() &&
+                    rPacket.getY() == pPacket.getY() &&
+                    rPacket.getZ() == pPacket.getZ() &&
+                    rPacket.getXRot() == pPacket.getXRot() &&
+                    rPacket.getYRot() == pPacket.getYRot() &&
+                    rPacket.getYHeadRot() == pPacket.getYHeadRot()
+                ) {
+                    // Keep some predicted state / data to avoid any visual issue
+                    Minecraft mc = Minecraft.getInstance();
+                    ClientLevel clientLevel = mc.level;
+                    Entity entity = clientLevel.getEntity(rPacket.getId());
+                    if(
+                        prediction.getPrediction()  instanceof EndCrystal realEntity &&
+                        entity                      instanceof EndCrystal endCrystal
                     ) {
-                        // Keep some predicted state / data to avoid any visual issue
-                        Minecraft mc = Minecraft.getInstance();
-                        ClientLevel clientLevel = mc.level;
-                        Entity entity = clientLevel.getEntity(rPacket.getId());
-                        if(
-                            prediction.getPrediction()  instanceof EndCrystal realEntity &&
-                            entity                      instanceof EndCrystal endCrystal
-                        ) {
-                            endCrystal.time = realEntity.time;
-                        }
+                        endCrystal.time = realEntity.time;
+                    }
 
+                    matchingPrediction = prediction;
+                    break;
+                }
 
+                else if (
+                    packet                  instanceof ClientboundRemoveEntitiesPacket rPacket &&
+                    prediction.getPacket()  instanceof ClientboundRemoveEntitiesPacket pPacket
+                ) {
+                    if(
+                        rPacket.entityIds().equals( pPacket.entityIds() )
+                    ) {
                         matchingPrediction = prediction;
                         break;
                     }
                 }
-            }
-            else if (packet instanceof ClientboundSetEntityDataPacket rPacket) {
-
-            }
-            else {
-
             }
 
             if(matchingPrediction != null) {
                 InteractionManager.rollback(matchingPrediction);
             }
         }
+
         InteractionManager.unblockthread();
     }
 }
