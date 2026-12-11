@@ -43,16 +43,17 @@ public class PacketHandler {
                 Minecraft mc = Minecraft.getInstance();
                 ClientLevel clientLevel = mc.level;
 
-                ArrayList<Integer> list = new ArrayList<>();
+                ArrayList<Entity> list = new ArrayList<>();
 
                 rPacket.entityIds().forEach(entityId -> {
                     Entity entity = clientLevel.getEntity(entityId);
                     if (entity != null && !entity.isRemoved()) {
-                        list.add(entityId);
+                        list.add(entity);
                     }
                 });
 
                 packetPrediction.setPrediction(list);
+                packetPrediction.setRealState(list);
             }
 
             InteractionManager.addAllPredictions();

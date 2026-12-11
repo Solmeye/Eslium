@@ -72,14 +72,14 @@ public class InteractionManager {
                 else if(packetPrediction.getPacket() instanceof ClientboundRemoveEntitiesPacket) {
                     if (prediction instanceof ArrayList<?> list) {
 
-                        ArrayList<Integer> realStateList = new ArrayList<>();
+                        ArrayList<Entity> realStateList = new ArrayList<>();
 
-                        for (Integer entityId : (ArrayList<Integer>) list) {
-                            Entity entity = clientLevel.getEntity(entityId);
+                        for (Entity entity : (ArrayList<Entity>) list) {
 
                             if (entity != null && !entity.isRemoved()) {
+                                int entityId = entity.getId();
                                 clientLevel.removeEntity(entityId, Entity.RemovalReason.DISCARDED);
-                                realStateList.add(entityId);
+                                realStateList.add(entity);
                             }
                         }
 
@@ -127,13 +127,9 @@ public class InteractionManager {
                 else if(packetPrediction.getPacket() instanceof ClientboundRemoveEntitiesPacket) {
                     if (realState instanceof ArrayList<?> list) {
 
-                        for (Integer entityId : (ArrayList<Integer>) list) {
-                            Entity entity = clientLevel.getEntity(entityId);
-
-                            if (entity != null && !entity.isRemoved()) {
-                                clientLevel.addEntity(entity);
-                                entity.removalReason = null;
-                            }
+                        for (Entity entity : (ArrayList<Entity>) list) {
+                            clientLevel.addEntity(entity);
+                            entity.removalReason = null;
                         }
 
                         packetPrediction.setRealState(null);
