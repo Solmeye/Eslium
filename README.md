@@ -170,7 +170,7 @@ Note: I played for months with this mod and I have never been banned
 For a casual player, release versions are recommended.
 
 ### Can I include your project in my modpack?
-Unfortunately, no. This project is published under an All Rights Reserved policy, which means redistribution or inclusion in modpacks is not permitted without the author's permission.
+Use of this project in modpacks is currently not permitted.
 
 ## Compatibility
 Eslium should work on any client.
