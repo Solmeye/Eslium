@@ -24,7 +24,9 @@ When using any type of minecart on a rail, the spawn of the minecart is predicte
 <details>
 <summary>End Crystal</summary>
 
-When using an end crystal on obisidian or bedrock, the spawn of the end crystal is predicted
+When using an end crystal on obsidian or bedrock, its apparition is predicted
+
+When attacking an end crystal, if applicable, its destruction is predicted
 
 </details>
 
@@ -167,7 +169,14 @@ Note: I played for months with this mod and I have never been banned
 
 - Alpha versions may be unstable and are only here to test the new functionnalities and fixes, regardless of their stability.
 
-For a casual player, release versions are recommended.
+For casual players, release versions are recommended.
+
+### What does the mod do on a server?
+The mod improves the prediction parity by providing information that the client doesn't have. For example, it sends your `ATTACK_SPEED` and `ATTACK_DAMAGE` attributes to avoid false predictions of the destruction of end crystals.
+
+### The mod sends more information to players, can they abuse it?
+In theory, yes, they can. Currently, there is no check to only send more information to players with the mod installed. The current implementation also sends slightly more information than needed.
+In practice, accessing this kind of information is usually useless.
 
 ### Can I include your project in my modpack?
 Use of this project in modpacks is currently not permitted.
