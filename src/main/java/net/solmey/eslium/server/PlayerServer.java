@@ -53,16 +53,16 @@ public class PlayerServer {
                 g *= h;
                 player.resetAttackStrengthTicker();
                 if (entity.getType().is(EntityTypeTags.REDIRECTABLE_PROJECTILE)
-                && entity instanceof Projectile projectile
-                && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, player, EntityReference.of(player), true)) {
-                player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_NODAMAGE, player.getSoundSource());
+                    && entity instanceof Projectile projectile
+                    && projectile.deflect(ProjectileDeflection.AIM_DEFLECT, player, EntityReference.of(player), true)) {
+                    //player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_NODAMAGE, player.getSoundSource());
                 } else {
                     if (f > 0.0F || g > 0.0F) {
                         boolean bl = h > 0.9F;
                         boolean bl2;
                         if (player.isSprinting() && bl) {
-                            player.level()
-                                .playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, player.getSoundSource(), 1.0F, 1.0F);
+                            /*player.level()
+                                .playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.PLAYER_ATTACK_KNOCKBACK, player.getSoundSource(), 1.0F, 1.0F); */
                             bl2 = true;
                         } else {
                             bl2 = false;
