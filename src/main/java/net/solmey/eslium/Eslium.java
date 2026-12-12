@@ -1,46 +1,22 @@
 package net.solmey.eslium;
 
-import java.io.File;
-
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 
 import net.minecraft.client.Minecraft;
+import net.minecraftforge.fml.common.Mod;
 import net.solmey.eslium.config.ConfigManager;
 
+@Mod("eslium")
 public class Eslium {
 
-    public static final Logger LOGGER = LogManager.getLogger("eslium");
+   	public static final String MOD_ID = "eslium";
 
-    public static File configDir;
-
-    public static void commonInit() {
-        ensureDirectoriesReady();
-        ConfigManager.initializeConfig();
-    }
-
-    private static void ensureDirectoriesReady() {
-        if (configDir == null) {
-            File serverRoot = new File(System.getProperty("user.dir"));
-
-            configDir = new File(serverRoot, "config");
-        }
-
-        if (!configDir.exists()) {
-            configDir.mkdirs();
-        }
-    }
-
-    public static File getConfigDir() {
-        return configDir;
-    }
+    public static boolean debug = false;
 
     public static boolean shouldWork() {
         Minecraft mc = Minecraft.getInstance();
         if (
             mc.level == null ||
             mc.player == null ||
-            //mc.player.getInventory() == null ||
             mc.isLocalServer() ||
             mc.getConnection() == null
         ) {
