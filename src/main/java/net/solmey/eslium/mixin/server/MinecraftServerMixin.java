@@ -17,7 +17,7 @@ import net.minecraft.server.notifications.NotificationManager;
 import net.minecraft.server.packs.repository.PackRepository;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.gamerules.GameRules;
-import net.minecraft.world.level.storage.LevelStorageSource;
+import net.minecraft.world.level.storage.LevelStorageSource.LevelStorageAccess;
 
 @Mixin(MinecraftServer.class)
 public class MinecraftServerMixin {
@@ -25,7 +25,7 @@ public class MinecraftServerMixin {
     @Inject(method = "<init>", at = @At("RETURN"))
     private void template$init(
         Thread serverThread,
-        LevelStorageSource.LevelStorageAccess storageSource,
+        LevelStorageAccess storageSource,
         PackRepository packRepository,
         WorldStem worldStem,
         Optional<GameRules> gameRules,
@@ -34,7 +34,6 @@ public class MinecraftServerMixin {
         Services services,
         LevelLoadListener levelLoadListener,
         boolean propagatesCrashes,
-        NotificationManager notificationManager,
         CallbackInfo callback
     ) {
         Attributes.ATTACK_DAMAGE.value().setSyncable(true);
