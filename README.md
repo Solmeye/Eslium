@@ -167,7 +167,10 @@ Note: I played for months with this mod and I have never been banned
 
 - Alpha versions may be unstable and are only here to test the new functionnalities and fixes, regardless of their stability.
 
-For a casual player, beta or release versions are recommended.
+For a casual player, release versions are recommended.
+
+### Can I include your project in my modpack?
+Use of this project in modpacks is currently not permitted.
 
 ## Compatibility
 Eslium should work on any client.
