@@ -9,3 +9,21 @@ accessible method net/minecraft/network/Connection genericsFtw (Lnet/minecraft/n
 
 accessible class net/minecraft/network/PacketProcessor$ListenerAndPacket
 accessible field net/minecraft/network/PacketProcessor$ListenerAndPacket packet Lnet/minecraft/network/protocol/Packet;
+
+accessible method net/minecraft/world/entity/player/Player cannotAttack (Lnet/minecraft/world/entity/Entity;)Z
+accessible field net/minecraft/world/entity/LivingEntity autoSpinAttackDmg F
+accessible field net/minecraft/world/entity/LivingEntity attackStrengthTicker I
+accessible method net/minecraft/world/entity/player/Player createAttackSource (Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/damagesource/DamageSource;
+accessible method net/minecraft/world/entity/player/Player getEnchantedDamage (Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/damagesource/DamageSource;)F
+accessible method net/minecraft/world/entity/player/Player baseDamageScaleFactor ()F
+accessible method net/minecraft/world/entity/player/Player deflectProjectile (Lnet/minecraft/world/entity/Entity;)Z
+accessible method net/minecraft/world/entity/player/Player canCriticalAttack (Lnet/minecraft/world/entity/Entity;)Z
+accessible method net/minecraft/world/entity/player/Player isSweepAttack (ZZZ)Z
+accessible method net/minecraft/world/entity/player/Player attackVisualEffects (Lnet/minecraft/world/entity/Entity;ZZZZF)V
+accessible method net/minecraft/world/entity/player/Player itemAttackInteraction (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/damagesource/DamageSource;Z)V
+accessible method net/minecraft/world/entity/player/Player doSweepAttack (Lnet/minecraft/world/entity/Entity;FLnet/minecraft/world/damagesource/DamageSource;F)V
+accessible method net/minecraft/world/entity/player/Player damageStatsAndHearts (Lnet/minecraft/world/entity/Entity;F)V
+accessible method net/minecraft/world/entity/LivingEntity getKnockback (Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/damagesource/DamageSource;)F
+accessible method net/minecraft/world/entity/player/Player playServerSideSound (Lnet/minecraft/sounds/SoundEvent;)V
+
+accessible method net/minecraft/world/entity/Entity isInvulnerableToBase (Lnet/minecraft/world/damagesource/DamageSource;)Z
