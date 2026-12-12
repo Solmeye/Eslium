@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.solmey.eslium.Eslium;
 import net.solmey.eslium.config.ConfigManager;
-import net.solmey.eslium.server.MixinMode;
-import net.solmey.eslium.server.SimulatedLevel;
+import net.solmey.eslium.data.Data;
+import net.solmey.eslium.server.LevelServer;
 
 @Mixin(EndCrystalItem.class)
 public class EndCrystalItemMixin {
@@ -33,7 +33,7 @@ public class EndCrystalItemMixin {
     private void eslium$useOn(UseOnContext context, CallbackInfoReturnable<InteractionResult> callbackInfoReturnable) {
         if (!Eslium.shouldWork())
             return;
-        if(!MixinMode.mixinMode)
+        if(!Data.mixinMode)
             return;
 
         if(!ConfigManager.getConfig().crystal.enabled)
@@ -66,7 +66,7 @@ public class EndCrystalItemMixin {
 		//if (level instanceof ServerLevel serverLevel) {
 			EndCrystal crystal = new EndCrystal(level, x + 0.5, y, z + 0.5);
 			crystal.setShowBottom(false);
-			SimulatedLevel.addEntity(level, crystal); // level.addEntity(crystal);
+			LevelServer.addEntity(level, crystal); // level.addEntity(crystal);
 			/*level.gameEvent(context.getPlayer(), GameEvent.ENTITY_PLACE, above);
 			EnderDragonFight fight = serverLevel.getDragonFight();
 			if (fight != null) {
