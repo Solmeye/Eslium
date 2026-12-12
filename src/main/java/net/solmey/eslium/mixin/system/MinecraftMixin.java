@@ -15,16 +15,18 @@ import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.Connection;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ServerboundInteractPacket;
+import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.util.Util;
 import net.solmey.eslium.Eslium;
 import net.solmey.eslium.config.ConfigManager;
 import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
-import net.solmey.eslium.interactions.InteractionManager;
-import net.solmey.eslium.predictions.UseItemOnPacket;
-import net.solmey.eslium.server.MixinMode;
-import net.solmey.eslium.server.SimulatedInventory;
-import net.solmey.eslium.server.SimulatedLevel;
+import net.solmey.eslium.server.InventoryServer;
+import net.solmey.eslium.server.LevelServer;
+import net.solmey.eslium.server.PlayerServer;
+import net.solmey.eslium.server.ServerGamePacketListenerImplServer;
+import net.solmey.eslium.util.InteractionManager;
 
 @Mixin(Minecraft.class)
 public class MinecraftMixin {
@@ -34,42 +36,59 @@ public class MinecraftMixin {
         if (!Eslium.shouldWork()) return;
 
         LocalPlayer player = Minecraft.getInstance().player;
-        SimulatedInventory.saveServerInventory(player);
+        PlayerServer.player = player;
+
+        PlayerServer.saveServerAttackStrengthTicker();
+        InventoryServer.saveServerInventory(player);
     }
 
     @Inject(method = "tick", at = @At("TAIL")) // End of the client tick, start of the server tick
     private void eslium$tickTAIL(CallbackInfo callback) {
         if (!Eslium.shouldWork()) return;
+
         LocalPlayer player = Minecraft.getInstance().player;
         ClientLevel clientLevel = (ClientLevel) player.level();
+        PlayerServer.player = player;
 
-        MixinMode.mixinMode = true;
+        // Prepare the game to apply the predictions
+        Data.mixinMode = true;
         InteractionManager.blockthread();
         InteractionManager.addAllPredictions();
 
 
 
-        SimulatedInventory.startServerTick(player);
+        // Save the real states
+        PlayerServer.saveAttackStrengthTicker();
+        InventoryServer.saveRealInventory(player);
 
-
+        // Restore the state that the simulated server can see
+        PlayerServer.restoreServerAttackStrengthTicker();
+        InventoryServer.restoreServerInventory(player);
 
         // Server handling packet tick or whatever I should call that
+        ServerGamePacketListenerImplServer.player = player;
         synchronized (Data.sentPackets) {
             for (Packet<?> packet : Data.sentPackets) {
-                UseItemOnPacket.onSentPacket(packet);
+                if(packet instanceof ServerboundUseItemOnPacket serverboundUseItemOnPacket)
+                    ServerGamePacketListenerImplServer.handleUseItemOn(serverboundUseItemOnPacket);
+                if(packet instanceof ServerboundInteractPacket serverboundAttackPacket)
+                    ServerGamePacketListenerImplServer.handleAttack(serverboundAttackPacket);
+                else
+                    ;
             }
             Data.sentPackets.clear();
         }
 
+        // Restore the real states
+        PlayerServer.restoreAttackStrengthTicker();
+        InventoryServer.restoreRealInventory(player);
 
         // Server tick
-        SimulatedInventory.endServerTick(player);
-        SimulatedLevel.tick(clientLevel);
+        LevelServer.tick(clientLevel);
 
-
-
+        // End of the simulation
         InteractionManager.unblockthread();
-        MixinMode.mixinMode = false;
+        Data.mixinMode = false;
 
 
 
