@@ -25,7 +25,8 @@ def modProps = [
         "constraint_fabric_loader"  : constraint_fabric_loader,
         "constraint_java"           : constraint_java,
         "maven_minecraft"           : maven_minecraft,
-        "java_target"               : java_target
+        "java_target"               : java_target,
+        "modrinth_id"               : modrinth_id
 ]
 
 processResources {
@@ -37,7 +38,7 @@ processResources {
 }
 
 tasks.withType(JavaCompile).configureEach {
-	it.options.release = 25
+    it.options.release = providers.gradleProperty("java_target").get().toInteger()
 }
 
 loom {
@@ -59,7 +60,7 @@ def generateAT = tasks.register("generateAT") {
 
     doLast {
         def lines = aw.readLines("UTF-8")
-            .findAll { it && !it.startsWith("#") && !it.startsWith("accessWidener") }
+            .findAll { it && !it.startsWith("#") && !it.startsWith("accessWidener") && !it.startsWith("classTweaker") }
 
         def result = lines.collect { line ->
             def p = line.trim().split(/\s+/)
@@ -92,7 +93,6 @@ jar {
 		rename { "${it}_${modProps.name}"}
 	}
 
-    exclude("net/neoforged/**")
     exclude("net/minecraftforge/**")
 
     dependsOn(generateAT)
