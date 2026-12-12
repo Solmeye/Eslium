@@ -3,6 +3,8 @@
   "package": "${group}.mixin",
   "compatibilityLevel": "JAVA_${java_target}",
   "mixins": [
+  ],
+  "client": [
     "entrypoint.MinecraftMixin",
 
     "predictions.crystal.EndCrystalItemMixin",
@@ -16,6 +18,10 @@
 
     "vanillainteraction.MinecraftMixin",
     "vanillainteraction.ClientLevelMixin"
+  ],
+  "server": [
+    "server.MinecraftServerMixin",
+    "server.test.PlayerMixin"
   ],
   "injectors": {
     "defaultRequire": 1

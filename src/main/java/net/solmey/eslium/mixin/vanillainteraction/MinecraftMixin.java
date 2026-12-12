@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.GameRenderer;
 import net.solmey.eslium.Eslium;
-import net.solmey.eslium.interactions.InteractionManager;
+import net.solmey.eslium.util.InteractionManager;
 
 @Mixin(GameRenderer.class)
 public class MinecraftMixin {
