@@ -10,6 +10,8 @@ public class Eslium {
 
    	public static final String MOD_ID = "eslium";
 
+    public static boolean debug = false;
+
     public static boolean shouldWork() {
         Minecraft mc = Minecraft.getInstance();
         if (

@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
+import net.solmey.eslium.Eslium;
 
 @Mixin(Player.class)
 public class PlayerMixin {
@@ -26,6 +27,10 @@ public class PlayerMixin {
         Entity entity,
         CallbackInfo ci
     ) {
+
+        if(!Eslium.debug)
+            return;
+
         Player player = (Player) (Object) this;
 
         System.out.println("\n\n\n-ATTACK DEBUG SERVER-");
