@@ -5,21 +5,27 @@ import org.jspecify.annotations.Nullable;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket;
 import net.minecraft.network.protocol.game.ServerboundAttackPacket;
+import net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket;
+import net.minecraft.network.protocol.game.ServerboundPickItemFromEntityPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ExperienceOrb;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.solmey.eslium.data.Data;
 
 public class ServerGamePacketListenerImplServer extends ServerCommonPacketListenerImplServer{
 
@@ -128,6 +134,67 @@ public class ServerGamePacketListenerImplServer extends ServerCommonPacketListen
         }
         PlayerServer.player = player;
         PlayerServer.attack(target);
+    }
+
+    public static void handlePickItemFromBlock(ServerboundPickItemFromBlockPacket packet) {
+        boolean includeData;
+        Level level = player.level();
+        //PacketUtils.ensureRunningOnSameThread(packet, this, level);
+        BlockPos pos = packet.pos();
+        if (!player.isWithinBlockInteractionRange(pos, 1.0)) {
+            return;
+        }
+        if (!level.isLoaded(pos)) {
+            return;
+        }
+
+        BlockState blockState = level.getBlockState(pos);
+        ItemStack itemStack = blockState.getCloneItemStack(level, pos, includeData = player.hasInfiniteMaterials() && packet.includeData());
+        if (itemStack.isEmpty()) {
+            return;
+        }
+        if (includeData) {
+            //ServerGamePacketListenerImpl.addBlockDataToItem(blockState, level, pos, itemStack);
+        }
+        tryPickItem(itemStack);
+    }
+
+    public static void handlePickItemFromEntity(ServerboundPickItemFromEntityPacket packet) {
+        Level level = player.level();
+        //PacketUtils.ensureRunningOnSameThread(packet, this, level);
+        Entity entity = level.getEntity(packet.id());
+        if (entity == null || !player.isWithinEntityInteractionRange(entity, 3.0)) {
+            return;
+        }
+
+        ItemStack itemStack = entity.getPickResult();
+
+        if (itemStack != null && !itemStack.isEmpty()) {
+            tryPickItem(itemStack);
+        }
+        /*if (packet.includeData() && player.canUseGameMasterBlocks() && entity instanceof Avatar) {
+            Avatar avatar = (Avatar)entity;
+            FetchProfileCommand.printForAvatar(player.createCommandSourceStack(), avatar);
+        }*/
+    }
+
+    private static void tryPickItem(ItemStack itemStack) {
+        if (!itemStack.isItemEnabled(player.level().enabledFeatures())) {
+            return;
+        }
+        Inventory inventory = player.getInventory();
+        int slotWithExistingItem = inventory.findSlotMatchingItem(itemStack);
+        if (slotWithExistingItem != -1) {
+            if (Inventory.isHotbarSlot(slotWithExistingItem)) {
+                inventory.setSelectedSlot(slotWithExistingItem);
+            } else {
+                inventory.pickSlot(slotWithExistingItem);
+            }
+        } else if (player.hasInfiniteMaterials()) {
+            inventory.addAndPickItem(itemStack);
+        }
+        Data.predictedPackets.add(new ClientboundSetHeldSlotPacket(inventory.getSelectedSlot()));
+        //player.inventoryMenu.broadcastChanges();
     }
 
     private static boolean hasClientLoaded() {

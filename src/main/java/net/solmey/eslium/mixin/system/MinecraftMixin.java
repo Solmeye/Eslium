@@ -16,6 +16,8 @@ import net.minecraft.network.Connection;
 import net.minecraft.network.PacketListener;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ServerboundAttackPacket;
+import net.minecraft.network.protocol.game.ServerboundPickItemFromBlockPacket;
+import net.minecraft.network.protocol.game.ServerboundPickItemFromEntityPacket;
 import net.minecraft.network.protocol.game.ServerboundUseItemOnPacket;
 import net.minecraft.util.Util;
 import net.solmey.eslium.Eslium;
@@ -71,10 +73,12 @@ public class MinecraftMixin {
             for (Packet<?> packet : Data.sentPackets) {
                 if(packet instanceof ServerboundUseItemOnPacket serverboundUseItemOnPacket)
                     ServerGamePacketListenerImplServer.handleUseItemOn(serverboundUseItemOnPacket);
-                if(packet instanceof ServerboundAttackPacket serverboundAttackPacket)
+                else if(packet instanceof ServerboundAttackPacket serverboundAttackPacket)
                     ServerGamePacketListenerImplServer.handleAttack(serverboundAttackPacket);
-                else
-                    ;
+                else if(packet instanceof ServerboundPickItemFromEntityPacket serverboundPickItemFromEntityPacket)
+                    ServerGamePacketListenerImplServer.handlePickItemFromEntity(serverboundPickItemFromEntityPacket);
+                else if(packet instanceof ServerboundPickItemFromBlockPacket serverboundPickItemFromBlockPacket)
+                    ServerGamePacketListenerImplServer.handlePickItemFromBlock(serverboundPickItemFromBlockPacket);
             }
             Data.sentPackets.clear();
         }
