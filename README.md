@@ -174,7 +174,7 @@ For casual players, release versions are recommended.
 ### What does the mod do on a server?
 The mod improves the prediction parity by providing information that the client doesn't have. For example, it sends your `ATTACK_SPEED` and `ATTACK_DAMAGE` attributes to avoid false predictions of the destruction of end crystals.
 
-### The mod sends more information to players, can they abuse it?
+### Can players abuse informations sent because the project is on my server?
 In theory, yes, they can. Currently, there is no check to only send more information to players with the mod installed. The current implementation also sends slightly more information than needed.
 In practice, accessing this kind of information is usually useless.
 
