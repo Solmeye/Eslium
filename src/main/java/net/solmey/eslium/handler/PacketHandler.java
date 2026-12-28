@@ -136,6 +136,18 @@ public class PacketHandler {
                         break;
                     }
                 }
+
+                else if (
+                    packet                  instanceof ClientboundSetHeldSlotPacket rPacket &&
+                    prediction.getPacket()  instanceof ClientboundSetHeldSlotPacket pPacket
+                ) {
+                    if(
+                        rPacket.slot() == pPacket.slot()
+                    ) {
+                        matchingPrediction = prediction;
+                        break;
+                    }
+                }
             }
 
             if(matchingPrediction != null) {
