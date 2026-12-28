@@ -7,7 +7,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
+import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
 
@@ -86,7 +89,21 @@ public class InteractionManager {
                         packetPrediction.setRealState(realStateList);
                     }
                 }
+                else if(packetPrediction.getPacket() instanceof ClientboundSetHeldSlotPacket) {
+                    if (prediction instanceof Integer slot) {
 
+                        Minecraft mc = Minecraft.getInstance();
+                        Player player = mc.player;
+                        if(player == null)
+                            return;
+                        Inventory inventory = player.getInventory();
+                        int realSlot = inventory.getSelectedSlot();
+
+                        inventory.setSelectedSlot(slot);
+                        packetPrediction.setRealState(realSlot);
+
+                    }
+                }
             }
         }
 
@@ -135,7 +152,20 @@ public class InteractionManager {
                         packetPrediction.setRealState(null);
                     }
                 }
+                else if(packetPrediction.getPacket() instanceof ClientboundSetHeldSlotPacket) {
+                    if (realState instanceof Integer realSlot) {
 
+                        Minecraft mc = Minecraft.getInstance();
+                        Player player = mc.player;
+                        if(player == null)
+                            return;
+                        Inventory inventory = player.getInventory();
+
+                        inventory.setSelectedSlot(realSlot);
+
+                        packetPrediction.setRealState(null);
+                    }
+                }
             }
         }
 
