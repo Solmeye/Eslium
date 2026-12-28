@@ -52,6 +52,8 @@ public class InteractionManager {
         if(predictionApplied)
             return;
 
+        predictionApplied = true;
+
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel clientLevel = minecraft.level;
 
@@ -106,8 +108,6 @@ public class InteractionManager {
                 }
             }
         }
-
-        predictionApplied = true;
     }
 
     // Remove all predictions from the client game
@@ -115,6 +115,8 @@ public class InteractionManager {
 
         if(!predictionApplied)
             return;
+
+        predictionApplied = false;
 
         Minecraft minecraft = Minecraft.getInstance();
         ClientLevel clientLevel = minecraft.level;
@@ -168,7 +170,5 @@ public class InteractionManager {
                 }
             }
         }
-
-        predictionApplied = false;
     }
 }
