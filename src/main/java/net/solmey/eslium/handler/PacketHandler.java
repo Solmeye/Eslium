@@ -7,8 +7,10 @@ import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientboundAddEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket;
+import net.minecraft.network.protocol.game.ClientboundSetHeldSlotPacket;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.boss.enderdragon.EndCrystal;
+import net.minecraft.world.entity.player.Player;
 import net.solmey.eslium.data.Data;
 import net.solmey.eslium.data.PacketPrediction;
 import net.solmey.eslium.util.InteractionManager;
@@ -53,6 +55,18 @@ public class PacketHandler {
 
                 packetPrediction.setPrediction(list);
                 packetPrediction.setRealState(list);
+            }
+            else if (packet instanceof ClientboundSetHeldSlotPacket rPacket) {
+                Minecraft mc = Minecraft.getInstance();
+                Player player = mc.player;
+
+                if(player == null)
+                    return;
+
+                int slot = player.getInventory().getSelectedSlot();
+
+                packetPrediction.setPrediction(rPacket.slot());
+                packetPrediction.setRealState(slot);
             }
 
             InteractionManager.addAllPredictions();
