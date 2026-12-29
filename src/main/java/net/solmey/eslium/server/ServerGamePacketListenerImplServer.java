@@ -25,6 +25,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
+import net.solmey.eslium.config.ConfigManager;
 import net.solmey.eslium.data.Data;
 
 public class ServerGamePacketListenerImplServer extends ServerCommonPacketListenerImplServer{
@@ -137,6 +138,9 @@ public class ServerGamePacketListenerImplServer extends ServerCommonPacketListen
     }
 
     public static void handlePickItemFromBlock(ServerboundPickItemFromBlockPacket packet) {
+        if(!ConfigManager.getConfig().pick.enabled)
+            return;
+
         boolean includeData;
         Level level = player.level();
         //PacketUtils.ensureRunningOnSameThread(packet, this, level);
@@ -160,6 +164,9 @@ public class ServerGamePacketListenerImplServer extends ServerCommonPacketListen
     }
 
     public static void handlePickItemFromEntity(ServerboundPickItemFromEntityPacket packet) {
+        if(!ConfigManager.getConfig().pick.enabled)
+            return;
+
         Level level = player.level();
         //PacketUtils.ensureRunningOnSameThread(packet, this, level);
         Entity entity = level.getEntity(packet.id());
