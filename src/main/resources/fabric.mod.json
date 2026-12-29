@@ -7,19 +7,18 @@
   "authors": ["${author}"],
   "contact": {
     "homepage": "${homepage}",
-		"sources": "${sources}",
-		"issues": "${issues}",
-		"discord": "${discord}"
-	},
+    "sources": "${sources}",
+    "issues": "${issues}",
+    "discord": "${discord}"
+  },
   "license": "${license}",
-  "icon": "${icon}",
+  "icon": "assets/${id}/icon.png",
   "environment": "*",
   "entrypoints": {},
   "mixins": ["${id}.mixins.json"],
   "depends": {
     "fabricloader": "${constraint_fabric_loader}",
-    "minecraft": "${constraint_minecraft}",
-    "java": "${constraint_java}"
+    "minecraft": "${constraint_minecraft}"
   },
   "accessWidener": "${id}.accesswidener"
 }
