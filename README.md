@@ -30,6 +30,13 @@ When attacking an end crystal, if applicable, its destruction is predicted
 
 </details>
 
+<details>
+<summary>Pick block / entity</summary>
+
+When using the "Pick Block" keybind, the selected slot is predicted
+
+</details>
+
 ## Predictions ComingSoon™ :
 
 <details>
@@ -55,7 +62,6 @@ When attacking an end crystal, if applicable, its destruction is predicted
 - Experience
 - Ender Pearls
 - Potions
-- Pick Block
 - Cactus damage
 - Bed
 - Fishing Rod
