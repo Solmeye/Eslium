@@ -1,6 +1,7 @@
 package net.solmey.eslium.util;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.concurrent.locks.ReentrantLock;
 
 import net.minecraft.client.Minecraft;
@@ -170,5 +171,20 @@ public class InteractionManager {
                 }
             }
         }
+    }
+
+    public static void cancelSlotPredictions() {
+
+        blockthread();
+        Iterator<PacketPrediction> iterator = Data.predictions.iterator();
+        while (iterator.hasNext()) {
+            PacketPrediction packetPrediction = iterator.next();
+            if (packetPrediction.isHandled()) {
+                if(packetPrediction.getPacket() instanceof ClientboundSetHeldSlotPacket) {
+                    iterator.remove();
+                }
+            }
+        }
+        unblockthread();
     }
 }

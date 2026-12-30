@@ -9,6 +9,8 @@
 
     "predictions.crystal.EndCrystalItemMixin",
     "predictions.minecart.MinecartItemMixin",
+    "predictions.slot.MinecraftMixin",
+    "predictions.slot.MouseHandlerMixin",
 
     "system.ClientPacketListenerMixin",
     "system.ConnectionMixin",
