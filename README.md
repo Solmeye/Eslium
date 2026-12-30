@@ -31,7 +31,7 @@ When attacking an end crystal, if applicable, its destruction is predicted
 </details>
 
 <details>
-<summary>Pick block / entity</summary>
+<summary>Pick block/entity</summary>
 
 When using the "Pick Block" keybind, the selected slot is predicted
 
@@ -102,6 +102,9 @@ When using the "Pick Block" keybind, the selected slot is predicted
   "minecart": {
     "enabled": true
   },
+  "pick": {
+    "enabled": true
+  },
   "simulatedDesync": 0,
   "tickTimeTolerance": 100
 }
@@ -121,6 +124,9 @@ When using the "Pick Block" keybind, the selected slot is predicted
 
 - `minecart`
   - `enabled` Enable or disable the minecart prediction
+
+- `pick`
+  - `enabled` Enable or disable the pick block/entity prediction
 
 - `simulatedDesync` Percentage of maximum client-server tick desynchronization time used to simulate vanilla desynchronization. Useful for replicating vanilla
 No. This desynchronization is simulated by an artificial time delay of half a tick. desynchronization. In singleplayer this would be 0, and on a local server this would be at 50 on average. Note that server packets always have priority over delayed packets, which means if the server sends a packet before this artificial delay, the effective desync is reduced. That's why setting it to 50 doesn't mean you will always have half a tick of delay<br>`min`: 0 `max`: ∞
