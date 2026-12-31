@@ -8,25 +8,25 @@
 
 </center>
 
-Eslium is a project to predict more things client-side.
-For example, if you want to use a Crystal, you must wait for the server validation for it to appear.
-This mod fixes that and therefore compensates for the ping.
+This project exist to reduce latency effect.
+For example, if you want to use an end crystal, you usually must wait the server's reponse before it appears.
+This mod fixes that by predicting and applying the server's behavior on the client.
 
-## Predictions implemented
+## Implemented predictions
 
 <details>
 <summary>Minecarts</summary>
 
-When using any type of minecart on a rail, the spawn of the minecart is predicted
+When using any type of minecart on a rail, its appearance is predicted
 
 </details>
 
 <details>
-<summary>End Crystal</summary>
+<summary>End crystal</summary>
 
-When using an end crystal on obsidian or bedrock, its apparition is predicted
+When using an end crystal on obsidian or bedrock, its appearance is predicted
 
-When attacking an end crystal, if applicable, its destruction is predicted
+When attacking an end crystal, its destruction is predicted, if applicable
 
 </details>
 
@@ -37,14 +37,15 @@ When using the "Pick Block" keybind, the selected slot is predicted
 
 </details>
 
-## Predictions ComingSoon™ :
+## ComingSoon™ predictions
 
 <details>
-<summary>Predictions ComingSoon™</summary>
+<summary>ComingSoon™ predictions</summary>
 
 - Lunge enchant
 - Anchors
-- Cooldowns
+- Item cooldowns
+- Attack cooldown
 - Consumables
 - Elytra
 - Firework rocket
@@ -60,25 +61,25 @@ When using the "Pick Block" keybind, the selected slot is predicted
 - Weapons
 - Bottle o' Enchanting
 - Experience
-- Ender Pearls
+- Ender pearls
 - Potions
 - Cactus damage
 - Bed
-- Fishing Rod
+- Fishing rod
 - Lead
 - Boat
 - Snowball
-- Spawn Eggs
+- Spawn eggs
 - Egg
-- Armor Stand
+- Armor stand
 - Note block
 - Item frame
 - Dyes
 - Interfaces
 - Void damage
 - Game mode change
-- Potion Effects
-- Tchat
+- Potion effects
+- Chat
 - Sounds
 - Crafting
 - Scaffolding
@@ -128,20 +129,21 @@ When using the "Pick Block" keybind, the selected slot is predicted
 - `pick`
   - `enabled` Enable or disable the pick block/entity prediction
 
-- `simulatedDesync` Percentage of maximum client-server tick desynchronization time used to simulate vanilla desynchronization. Useful for replicating vanilla
-No. This desynchronization is simulated by an artificial time delay of half a tick. desynchronization. In singleplayer this would be 0, and on a local server this would be at 50 on average. Note that server packets always have priority over delayed packets, which means if the server sends a packet before this artificial delay, the effective desync is reduced. That's why setting it to 50 doesn't mean you will always have half a tick of delay<br>`min`: 0 `max`: ∞
+- `simulatedDesync` Percentage of a tick to wait before applying a prediction. Useful for replicating the vanilla tick loop desynchronization between the client and the server. In singleplayer this would be 0, and on a local server it would be at 50 on average (there is no random option for now). Note that server packets always take priority over simulated packets, which means that if the server sends a packet before this artificial delay, the desync is canceled. That's why setting it to 50 doesn't mean you will always have half a tick of delay
+<br>`min`: 0 `max`: ∞
 
-- `tickTimeTolerance`: Percentage tolerance of tick time (typically MSPT) allowed before a rollback occurs<br>`min`: 0 `max`: ∞
+- `tickTimeTolerance`: Percentage tolerance of tick time (typically MSPT) allowed before a rollback occurs
+<br>`min`: 0 `max`: ∞
 
 
 </details>
 
 ## FAQ
 ### How it works ?
-This mod uses mixins to inject code into Minecraft code. During certain actions, if implemented, the behavior of a vanilla server is replicated on the client side. 
+This mod uses mixins to inject code into Minecraft. During certain actions, if implemented, the behavior of a vanilla server is replicated on the client side.
 
 ### Is this mod a cheat?
-You might think this mod is a cheat because it gives an advantage to those who don't have it, and these kinds of mods often raise these kinds of questions.
+You might think this mod is a cheat because it gives an advantage to those who don't have it, and "ping optimizer" mods often raise these kinds of questions.
 
 Here are a few points :
 
@@ -159,27 +161,28 @@ I'm thinking in particular of Health Indicator, Armor HUD, AppleSkin, FreeCam, a
   - `CatPvP`
   - `Minemen`
 
-- Sodium optimize FPS, Lithium optimize MSPT / TPS, Eslium optimize the ping's impact.
+- Sodium optimize FPS, Lithium optimize MSPT/TPS, Eslium optimize the ping's impact.
 
 - Other ping's optimizer are allowed, such as Marlow's Crystal Optimizer, Hero's Elytra Optimizer, Consumable Optimizer or Anchor Optimizer
 
-### Is this likely to break the desynchronization of the client-server tick loop?
-Only visually. By default `simulatedDesync` is set to `0`, as in a singleplayer world.
-You can set it to `50`, but take into account what is said in the *Configuration Explanation* about it.
+### Are the predictions also simulating the desynchronization of the client-server tick loop?
+By default, `simulatedDesync` is set to `0`, as in a singleplayer world, so no.
+You can set it to `50`, but take into account what is said in the *Configuration Explanation* section about it.
 
-### Am I going to flag the anticheats?
+### Will I get flagged by anticheats?
 This mod is designed to not trigger anticheats.
-The way it works is by only adding the entities client-side when they are rendered and at the moment of their ticking, without letting them interacting with anything real.
+The way it works is by only adding the predictions before being rendered and ticked (for entities).
+This prevent them to interact with anything real.
 So no, you won't if you use the recommended versions.
 
-Note: I played for months with this mod and I have never been banned
+Note: I have been playing with this mod since the release and I have never been banned
 
 ### Which branch should I install?
 - Release versions are safe to use
 
 - Beta might behave weirdly but shouldn't flag any anticheat
 
-- Alpha versions may be unstable and are only here to test the new functionnalities and fixes, regardless of their stability.
+- Alpha versions may be unstable and exist to test new features and fixes, regardless of their stability.
 
 For casual players, release versions are recommended.
 
@@ -191,7 +194,7 @@ In theory, yes, they can. Currently, there is no check to only send more informa
 In practice, accessing this kind of information is usually useless.
 
 ### Can I include your project in my modpack?
-Use of this project in modpacks is currently not permitted.
+Using this project in modpacks is currently not permitted.
 
 ## Compatibility
 Eslium should work on any client.
